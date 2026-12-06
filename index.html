@@ -9,7 +9,8 @@
 </head>
 
 <body>
-    <main class="todo-app">
+    <div class="app-layout">
+        <main class="todo-app">
         <header class="todo-header">
             <h1>단이의 할 일</h1>
             <p id="date-display" class="date-display"></p>
@@ -38,6 +39,12 @@
             <button type="button" id="clear-completed-btn" class="clear-btn">완료 항목 모두 삭제</button>
         </footer>
     </main>
+
+        <button type="button" id="sound-btn" class="sound-btn" aria-label="효과음 재생">
+            <span class="sound-icon" aria-hidden="true">🔊</span>
+            <span>소리 내기</span>
+        </button>
+    </div>
 
     <script src="script.js"></script>
 </body>

@@ -28,13 +28,62 @@ body {
     padding: 48px 16px;
 }
 
+.app-layout {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+    width: 100%;
+    max-width: 680px;
+}
+
 .todo-app {
+    flex: 1 1 360px;
     width: 100%;
     max-width: 520px;
     background-color: var(--card-bg);
     border-radius: 16px;
     box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
     padding: 28px;
+}
+
+.sound-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 96px;
+    padding: 18px 16px;
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s, border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.sound-btn .sound-icon {
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+.sound-btn:hover {
+    border-color: var(--primary);
+    background-color: #eef2ff;
+    color: var(--primary);
+}
+
+.sound-btn:active,
+.sound-btn.playing {
+    transform: scale(0.95);
+    border-color: var(--primary);
+    background-color: #e0e7ff;
+    color: var(--primary);
 }
 
 .todo-header {

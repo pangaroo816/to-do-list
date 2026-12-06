@@ -8,6 +8,10 @@ const emptyState = document.getElementById("empty-state");
 const clearCompletedBtn = document.getElementById("clear-completed-btn");
 const filterButtons = document.querySelectorAll(".filter-btn");
 const dateDisplay = document.getElementById("date-display");
+const soundBtn = document.getElementById("sound-btn");
+
+let audioCtx = null;
+let soundFeedbackTimer = null;
 
 let todos = loadTodos();
 let currentFilter = "all";
@@ -181,6 +185,48 @@ clearCompletedBtn.addEventListener("click", () => {
     saveTodos();
     render();
 });
+
+function playSound() {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+
+    if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+    }
+    if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+    }
+
+    const now = audioCtx.currentTime;
+    const notes = [523.25, 659.25]; // C5 -> E5
+
+    notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const start = now + idx * 0.08;
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, start);
+
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.exponentialRampToValueAtTime(0.2, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.25);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(start);
+        osc.stop(start + 0.26);
+    });
+
+    soundBtn.classList.add("playing");
+    clearTimeout(soundFeedbackTimer);
+    soundFeedbackTimer = setTimeout(() => {
+        soundBtn.classList.remove("playing");
+    }, 220);
+}
+
+soundBtn.addEventListener("click", playSound);
 
 renderDate();
 render();
