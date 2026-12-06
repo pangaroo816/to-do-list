@@ -1,28 +1,23 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>To-Do 리스트</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <main class="todo-app">
         <header class="todo-header">
-            <h1>오늘의 할 일</h1>
+            <h1>단이의 할 일</h1>
             <p id="date-display" class="date-display"></p>
         </header>
 
         <form id="todo-form" class="todo-form">
-            <input
-                type="text"
-                id="todo-input"
-                class="todo-input"
-                placeholder="할 일을 입력하세요..."
-                autocomplete="off"
-                aria-label="새 할 일 입력"
-                required
-            >
+            <input type="text" id="todo-input" class="todo-input" placeholder="할 일을 입력하세요..." autocomplete="off"
+                aria-label="새 할 일 입력" required>
             <button type="submit" class="add-btn">추가</button>
         </form>
 
@@ -46,4 +41,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>
