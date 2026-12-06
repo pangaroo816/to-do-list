@@ -1,14 +1,39 @@
 :root {
+    color-scheme: light;
     --bg: #f3f5f9;
     --card-bg: #ffffff;
+    --input-bg: #ffffff;
     --text-main: #1e293b;
     --text-muted: #64748b;
     --primary: #4f46e5;
     --primary-hover: #4338ca;
+    --primary-soft-bg: #eef2ff;
+    --primary-soft-active: #e0e7ff;
+    --primary-soft-border: #c7d2fe;
     --border: #e2e8f0;
     --danger: #ef4444;
     --danger-bg: #fef2f2;
     --item-hover: #f8fafc;
+    --card-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0f172a;
+    --card-bg: #1e293b;
+    --input-bg: #0f172a;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --primary-soft-bg: rgba(99, 102, 241, 0.16);
+    --primary-soft-active: rgba(99, 102, 241, 0.28);
+    --primary-soft-border: rgba(129, 140, 248, 0.4);
+    --border: #334155;
+    --danger: #f87171;
+    --danger-bg: rgba(239, 68, 68, 0.15);
+    --item-hover: #273549;
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 * {
@@ -26,6 +51,7 @@ body {
     justify-content: center;
     align-items: flex-start;
     padding: 48px 16px;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 .app-layout {
@@ -44,8 +70,9 @@ body {
     max-width: 520px;
     background-color: var(--card-bg);
     border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    box-shadow: var(--card-shadow);
     padding: 28px;
+    transition: background-color 0.2s, box-shadow 0.2s;
 }
 
 .sound-btn {
@@ -60,11 +87,11 @@ body {
     color: var(--text-main);
     border: 1.5px solid var(--border);
     border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    box-shadow: var(--card-shadow);
     font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
-    transition: transform 0.12s, border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+    transition: transform 0.12s, border-color 0.2s, background-color 0.2s, box-shadow 0.2s, color 0.2s;
 }
 
 .sound-btn .sound-icon {
@@ -74,7 +101,7 @@ body {
 
 .sound-btn:hover {
     border-color: var(--primary);
-    background-color: #eef2ff;
+    background-color: var(--primary-soft-bg);
     color: var(--primary);
 }
 
@@ -82,12 +109,47 @@ body {
 .sound-btn.playing {
     transform: scale(0.95);
     border-color: var(--primary);
-    background-color: #e0e7ff;
+    background-color: var(--primary-soft-active);
     color: var(--primary);
 }
 
 .todo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
     margin-bottom: 20px;
+}
+
+.theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    background-color: var(--item-hover);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.12s;
+}
+
+.theme-toggle-btn:hover {
+    border-color: var(--primary);
+    background-color: var(--primary-soft-bg);
+    color: var(--primary);
+}
+
+.theme-toggle-btn:active {
+    transform: scale(0.96);
+}
+
+.theme-toggle-btn .theme-icon {
+    font-size: 0.95rem;
+    line-height: 1;
 }
 
 .todo-header h1 {
@@ -110,11 +172,17 @@ body {
 .todo-input {
     flex: 1;
     padding: 12px 14px;
+    background-color: var(--input-bg);
+    color: var(--text-main);
     border: 1.5px solid var(--border);
     border-radius: 10px;
     font-size: 0.95rem;
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.todo-input::placeholder {
+    color: var(--text-muted);
 }
 
 .todo-input:focus {
@@ -170,9 +238,9 @@ body {
 }
 
 .filter-btn.active {
-    background-color: #eef2ff;
+    background-color: var(--primary-soft-bg);
     color: var(--primary);
-    border-color: #c7d2fe;
+    border-color: var(--primary-soft-border);
 }
 
 .remaining-count {
@@ -224,6 +292,8 @@ body {
     flex: 1;
     padding: 6px 10px;
     font-size: 0.95rem;
+    background-color: var(--input-bg);
+    color: var(--text-main);
     border: 1.5px solid var(--primary);
     border-radius: 6px;
     outline: none;

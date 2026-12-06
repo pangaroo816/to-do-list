@@ -1,4 +1,5 @@
 const STORAGE_KEY = "simple_todo_items";
+const THEME_STORAGE_KEY = "simple_todo_theme";
 
 const todoForm = document.getElementById("todo-form");
 const todoInput = document.getElementById("todo-input");
@@ -9,6 +10,9 @@ const clearCompletedBtn = document.getElementById("clear-completed-btn");
 const filterButtons = document.querySelectorAll(".filter-btn");
 const dateDisplay = document.getElementById("date-display");
 const soundBtn = document.getElementById("sound-btn");
+const themeToggleBtn = document.getElementById("theme-toggle-btn");
+const themeIcon = themeToggleBtn.querySelector(".theme-icon");
+const themeLabel = themeToggleBtn.querySelector(".theme-label");
 
 let audioCtx = null;
 let soundFeedbackTimer = null;
@@ -228,5 +232,57 @@ function playSound() {
 
 soundBtn.addEventListener("click", playSound);
 
+function getSavedTheme() {
+    try {
+        return localStorage.getItem(THEME_STORAGE_KEY);
+    } catch {
+        return null;
+    }
+}
+
+function saveTheme(theme) {
+    try {
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+        // ignore storage errors
+    }
+}
+
+function applyTheme(theme) {
+    const isDark = theme === "dark";
+    if (isDark) {
+        document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+        document.documentElement.removeAttribute("data-theme");
+    }
+    themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+    themeToggleBtn.setAttribute("aria-label", isDark ? "라이트 모드로 전환" : "다크 모드로 전환");
+    themeIcon.textContent = isDark ? "☀️" : "🌙";
+    themeLabel.textContent = isDark ? "라이트 모드" : "다크 모드";
+}
+
+function initTheme() {
+    const saved = getSavedTheme();
+    const darkMedia = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+    const initialTheme = saved || (darkMedia && darkMedia.matches ? "dark" : "light");
+    applyTheme(initialTheme);
+
+    if (darkMedia && typeof darkMedia.addEventListener === "function") {
+        darkMedia.addEventListener("change", (e) => {
+            if (!getSavedTheme()) {
+                applyTheme(e.matches ? "dark" : "light");
+            }
+        });
+    }
+}
+
+themeToggleBtn.addEventListener("click", () => {
+    const isCurrentlyDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const nextTheme = isCurrentlyDark ? "light" : "dark";
+    saveTheme(nextTheme);
+    applyTheme(nextTheme);
+});
+
+initTheme();
 renderDate();
 render();
