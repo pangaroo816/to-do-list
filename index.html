@@ -5,6 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>To-Do 리스트</title>
+    <script>
+        (function () {
+            try {
+                const saved = localStorage.getItem("simple_todo_theme");
+                const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (saved === "dark" || (!saved && prefersDark)) {
+                    document.documentElement.setAttribute("data-theme", "dark");
+                }
+            } catch (e) {}
+        })();
+    </script>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -12,8 +23,14 @@
     <div class="app-layout">
         <main class="todo-app">
         <header class="todo-header">
-            <h1>단이의 할 일</h1>
-            <p id="date-display" class="date-display"></p>
+            <div class="header-title">
+                <h1>단이의 할 일</h1>
+                <p id="date-display" class="date-display"></p>
+            </div>
+            <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" aria-label="다크 모드로 전환" aria-pressed="false">
+                <span class="theme-icon" aria-hidden="true">🌙</span>
+                <span class="theme-label">다크 모드</span>
+            </button>
         </header>
 
         <form id="todo-form" class="todo-form">
